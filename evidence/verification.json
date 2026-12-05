@@ -1,0 +1,20 @@
+{
+  "sdk": "0.6.8",
+  "source_commit": "072352bac1c682505625d60ed6b92ce6618db63c",
+  "local_native_tests": 11,
+  "local_stand": "PASS",
+  "upstream_layout": "PASS",
+  "upstream_patch_apply_check": "PASS",
+  "github_workflow_yaml_lint": "PASS (not run on GitHub)",
+  "artifact_sha256": {
+    "contract.wasm": "da6af29e654a8eba94acbc6cf58db473ce5363b16245440b9efc5e6910ee1b30",
+    "contract.acab": "17b27ef3761b1edf481fee59e40d2c253b5f8aae14b5aa9eb163daff23d616f5",
+    "contract.descriptor": "d1744941f0c27f49527a3071801aea9f7f1bd8209587895381c9cc4379895c98"
+  },
+  "shellnet": "PASS",
+  "shellnet_callbacks": [
+    0,
+    2304,
+    2305
+  ]
+}

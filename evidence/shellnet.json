@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "network": "Acki Nacki Shellnet",
+  "sdk_version": "0.6.8",
+  "assets": "Disposable keys; faucet test SHELL only.",
+  "components": {
+    "wallet": {
+      "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+      "code_hash": "23600e04b5df0e4c5e6ff10259b63b6c543743577f0c36b34550748c51e7b40c",
+      "mint": {
+        "message_hash": "d3b411f9f626445e4da493b3294ebf131c4340bf982f0a52a5210c576cb6a126",
+        "status": "consumed"
+      },
+      "deploy": {
+        "message_hash": "485661ea41176566b114d1a02148ce30076f5e7f8e8073d58b7449aaf0f284f9",
+        "status": "consumed"
+      }
+    },
+    "access-pass": {
+      "address": "579f9c9193ca001c5c571cb6e72045047ed115afc564edf1f90efda84d95c357:579f9c9193ca001c5c571cb6e72045047ed115afc564edf1f90efda84d95c357",
+      "code_hash": "35ae21752d6b2306363262807acb3a742ab148ed672da93f7de5c77ee14b226d",
+      "mint": {
+        "message_hash": "ee49af7f1597feb36f3ee73bb91dabe88fcfffad0189e1bbf514d0f17fa3e866",
+        "status": "consumed"
+      },
+      "deploy": {
+        "message_hash": "ed204b8d5756687f200dc9bc4a04098243a8487c7a0f5b3e5fac8a67c6b677e7",
+        "status": "consumed"
+      }
+    }
+  },
+  "steps": [
+    {
+      "label": "grant",
+      "external": {
+        "message_hash": "d894d34cc0849a03c0f3f6a0552c10b250840190a87690c40e13b8dd37133a9f",
+        "status": "consumed"
+      },
+      "before": {
+        "generation": 0,
+        "count": 0,
+        "last_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_scope": 0,
+        "slots": []
+      },
+      "after": {
+        "generation": 1,
+        "count": 0,
+        "last_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_scope": 0,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 1,
+            "expires": 1796437008,
+            "scope": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "fresh-grant",
+      "external": {
+        "message_hash": "ccf0c20f07110af043b0eff9a5854774ca731a01bb891de72e6605b975ad1f25",
+        "status": "consumed"
+      },
+      "before": {
+        "generation": 1,
+        "count": 0,
+        "last_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_scope": 0,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 1,
+            "expires": 1796437008,
+            "scope": 1
+          }
+        ]
+      },
+      "after": {
+        "generation": 2,
+        "count": 0,
+        "last_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_scope": 0,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 2,
+            "expires": 1796437146,
+            "scope": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "active-confirmed",
+      "external": {
+        "message_hash": "1faaf0b5c6e223c0d3323c691e5ea7aba9f3f5cabcbcf6b0af40be6c54465f79",
+        "status": "consumed"
+      },
+      "callback_status": 0,
+      "callback_event": {
+        "chain_order": "76b1373f400670000000000000000000000000000000000000000000000000000000000000000000044952e00",
+        "topics": [
+          "9b97e98a4f850ebac4436388664087416002eba48f762250bfd0d2d560b21051"
+        ],
+        "time": 1796436980
+      },
+      "before": {
+        "generation": 2,
+        "count": 0,
+        "last_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_scope": 0,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 2,
+            "expires": 1796437146,
+            "scope": 1
+          }
+        ]
+      },
+      "after": {
+        "generation": 2,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 2,
+            "expires": 1796437146,
+            "scope": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "revoke",
+      "external": {
+        "message_hash": "5d7461246a7059960e66b38cfe606cf36268fb0628f26755a786eb12eaaae8cf",
+        "status": "consumed"
+      },
+      "before": {
+        "generation": 2,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 2,
+            "expires": 1796437146,
+            "scope": 1
+          }
+        ]
+      },
+      "after": {
+        "generation": 2,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": []
+      }
+    },
+    {
+      "label": "revoked-pass",
+      "external": {
+        "message_hash": "94dbbad54376ce30592b4e3f8c8c2294638c63f6fc6dd50fcecee29937513368",
+        "status": "consumed"
+      },
+      "callback_status": 2304,
+      "callback_event": {
+        "chain_order": "76b13740b00670000000000000000000000000000000000000000000000000000000000000000000044957600",
+        "topics": [
+          "f90bf9cbb9702f5741e5507a03179e2c4374889774ce421f2b3ce941968e19db"
+        ],
+        "time": 1796437003
+      },
+      "before": {
+        "generation": 2,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": []
+      },
+      "after": {
+        "generation": 2,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": []
+      }
+    },
+    {
+      "label": "short-grant",
+      "external": {
+        "message_hash": "69eab0501e00e06a3a56a8f7e789a960220455c596e6077f6f7604fa4c05737c",
+        "status": "consumed"
+      },
+      "before": {
+        "generation": 2,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": []
+      },
+      "after": {
+        "generation": 3,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 3,
+            "expires": 1796437018,
+            "scope": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "expired-pass",
+      "external": {
+        "message_hash": "312cac7bb892cba2b7134c8d9959c11899a1aae8e6ed319f988dcf0350f56055",
+        "status": "consumed"
+      },
+      "callback_status": 2305,
+      "callback_event": {
+        "chain_order": "76b13742e0067000000000000000000000000000000000000000000000000000000000000000000004495de00",
+        "topics": [
+          "8f0517a8be6c67f1c82a65c7a9969b7153c7232f75da18059597ca80c70646f9"
+        ],
+        "time": 1796437038
+      },
+      "before": {
+        "generation": 3,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 3,
+            "expires": 1796437018,
+            "scope": 1
+          }
+        ]
+      },
+      "after": {
+        "generation": 3,
+        "count": 1,
+        "last_digest": "4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d",
+        "last_scope": 1,
+        "slots": [
+          {
+            "address": "e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5:e63efe4d49b17d18ccb5268906864c747bd96c97e0b0b035f813a94e51bf77b5",
+            "generation": 3,
+            "expires": 1796437018,
+            "scope": 1
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_limit": "Block Manager readback and wallet callback; no independent inclusion proof.",
+  "checked_utc": "2026-12-05T02:17:26.742544+00:00",
+  "previous_active_attempt": "No confirmation or state effect observed; the grant was superseded before a fresh action."
+}

@@ -1,0 +1,4 @@
+/target/
+/fixtures/wallet/target/
+__pycache__/
+*.key

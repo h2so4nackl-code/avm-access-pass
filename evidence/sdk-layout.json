@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "scope": "local stand, synthetic assets",
+  "sdk": "0.6.8",
+  "wasm_bytes": 41672,
+  "wasm_sha256": "da6af29e654a8eba94acbc6cf58db473ce5363b16245440b9efc5e6910ee1b30",
+  "checks": [
+    {
+      "case": "deploy Access Pass",
+      "address": "85fc437cbd3310598147eacfc10400d91e595220f86f417896e6d3cf332e2858:85fc437cbd3310598147eacfc10400d91e595220f86f417896e6d3cf332e2858"
+    },
+    {
+      "case": "deploy member wallet",
+      "address": "66eb9c2b395e4f924d9e81d528892cccf9447900e24b3d9ca2165c3a0b4336af:66eb9c2b395e4f924d9e81d528892cccf9447900e24b3d9ca2165c3a0b4336af"
+    },
+    {
+      "case": "foreign signer",
+      "outcome": "AccountKeyNotAllowed"
+    },
+    {
+      "case": "ungranted wallet",
+      "callback_status": 2304,
+      "block_time": 1800000004,
+      "actions_before": 0,
+      "actions_after": 0
+    },
+    {
+      "case": "active pass",
+      "callback_status": 0,
+      "block_time": 1800000006,
+      "actions_before": 0,
+      "actions_after": 1
+    },
+    {
+      "case": "wrong scope",
+      "callback_status": 2306,
+      "block_time": 1800000007,
+      "actions_before": 1,
+      "actions_after": 1
+    },
+    {
+      "case": "exact expiration boundary",
+      "callback_status": 2305,
+      "block_time": 1800000030,
+      "actions_before": 1,
+      "actions_after": 1
+    },
+    {
+      "case": "superseded generation",
+      "callback_status": 2307,
+      "block_time": 1800000032,
+      "actions_before": 1,
+      "actions_after": 1
+    },
+    {
+      "case": "renewed pass with second scope",
+      "callback_status": 0,
+      "block_time": 1800000033,
+      "actions_before": 1,
+      "actions_after": 2
+    },
+    {
+      "case": "revoked pass",
+      "callback_status": 2304,
+      "block_time": 1800000035,
+      "actions_before": 2,
+      "actions_after": 2
+    }
+  ],
+  "end_state": {
+    "generation": 2,
+    "count": 2,
+    "last_digest": "1010101010101010101010101010101010101010101010101010101010101010",
+    "last_scope": 2,
+    "slots": []
+  },
+  "accepted_replay_inputs": 26,
+  "memory": {
+    "observations": 22,
+    "peak_bytes": 131072
+  }
+}
