@@ -34,3 +34,14 @@ jobs:
         with:
           name: access-pass-local
           path: ${{ runner.temp }}/access-pass-local.json
+      - name: Enforce Access Pass PQ budget (local stand)
+        run: |
+          export PATH="$RUNNER_TEMP/access-pass-python/bin:$PATH"
+          python3 -B scripts/pq_budget/check.py --sdk "$RUNNER_TEMP/avm-sdk-linux-x86_64" --out "$RUNNER_TEMP/access-pass-budget.json"
+      - name: Upload PQ budget decision
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: access-pass-budget
+          path: ${{ runner.temp }}/access-pass-budget.json
+          if-no-files-found: ignore
