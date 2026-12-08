@@ -34,3 +34,76 @@ jobs:
         with:
           name: access-pass-local
           path: ${{ runner.temp }}/access-pass-local.json
+      - name: Stage only the two freshly built WASM/ABI/descriptor sets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/avm-build/access" "$RUNNER_TEMP/avm-build/wallet"
+          for file in contract.wasm contract.acab contract.descriptor; do
+            cp "target/avm/$file" "$RUNNER_TEMP/avm-build/access/$file"
+            cp "fixtures/wallet/target/avm/$file" "$RUNNER_TEMP/avm-build/wallet/$file"
+          done
+      - name: Upload candidate modules
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: access-pass-candidate-modules
+          path: ${{ runner.temp }}/avm-build/
+          if-no-files-found: error
+          retention-days: 7
+
+  pq-budget-reference:
+    name: PQ budget (pinned reference)
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PQ_REFERENCE: da19e33d5aba4b2bf9d03513985f992586899ddc
+    steps:
+      - name: Check out the pinned policy, fixture and verifier only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: da19e33d5aba4b2bf9d03513985f992586899ddc
+          persist-credentials: false
+          path: reference
+      - name: Download candidate modules only
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: access-pass-candidate-modules
+          path: ${{ runner.temp }}/avm-candidate
+      - name: Install pinned dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/access-pass-python"
+          "$RUNNER_TEMP/access-pass-python/bin/pip" install --only-binary=:all: blake3==1.0.11
+      - name: Verify the official AVM SDK archive
+        working-directory: ${{ runner.temp }}
+        run: |
+          url=https://github.com/gosh-sh/avm-sdk/releases/download/avm-dev-11451d4a83c8-sdk-072352bac1c6/avm-sdk-linux-x86_64.tar.gz
+          curl -fLSs --retry 2 --max-time 180 "$url" -o avm-sdk-linux-x86_64.tar.gz
+          printf '%s  %s\n' 64075ed80d74058a663defe008e5786c05bca86a2d32b19f18cb6a29c0ae8efa avm-sdk-linux-x86_64.tar.gz | sha256sum --check
+          tar --no-same-owner -xzf avm-sdk-linux-x86_64.tar.gz
+      - name: Measure candidate modules with the pinned fixture and enforce pinned limits
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C reference rev-parse HEAD)" = "$PQ_REFERENCE"
+          git -C reference diff --quiet "$PQ_REFERENCE" --
+          mkdir -p reference/target/avm reference/fixtures/wallet/target/avm
+          for file in contract.wasm contract.acab contract.descriptor; do
+            for role in access wallet; do
+              source_path="$RUNNER_TEMP/avm-candidate/$role/$file"
+              test -f "$source_path" && test ! -L "$source_path"
+              test "$(stat -c %s "$source_path")" -le 3145728
+            done
+            cp "$RUNNER_TEMP/avm-candidate/access/$file" "reference/target/avm/$file"
+            cp "$RUNNER_TEMP/avm-candidate/wallet/$file" "reference/fixtures/wallet/target/avm/$file"
+          done
+          "$RUNNER_TEMP/access-pass-python/bin/python" -B reference/scripts/pq_budget/check.py \
+            --root reference --sdk "$RUNNER_TEMP/avm-sdk-linux-x86_64" --out "$RUNNER_TEMP/access-pass-budget.json"
+          git -C reference diff --quiet "$PQ_REFERENCE" --
+      - name: Upload PQ budget decision
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: access-pass-budget
+          path: ${{ runner.temp }}/access-pass-budget.json
+          if-no-files-found: ignore
