@@ -1,17 +1,21 @@
-# Access Pass PQ budget pilot (draft)
+# Access Pass PQ budget pilot
 
-After the existing CI rebuilds the two WASM modules, the pilot replays the
-same behavioral journey with numeric FUEL and linear-memory telemetry enabled.
-It compares measurements to the previously reproduced AVM PQ Budget Lab
-SDK 0.6.8 reference (11 call commands, 26 replayed inputs), separately for
-Access Pass and its wallet. The candidate artifact hashes are recorded; a
-changed runtime, missing measurement or mismatched replay count is
-inconclusive. There is no live deployment; Falcon is not measured.
+The build job compiles and tests the PR. A second job, on a fresh GitHub-hosted
+runner, checks out the original verified pilot commit
+`da19e33d5aba4b2bf9d03513985f992586899ddc`. It reads the budget policy,
+reference report, measurement code and behavioral fixture from that checkout.
+Only six freshly built files from the build job cross this boundary: the
+WASM, ABI and descriptor for Access Pass and for its wallet. Candidate source,
+CI scripts, policies, replacement reports and native binaries are not copied.
+The meter creates new observations for the two candidate WASM modules.
 
-The 25% memory margin, +10% FUEL delta and +one WASM page delta are **pilot
-policy**, not official network limits. The negative-control draft differs
-from the positive draft only by raising required memory headroom to 80%.
-The current 131,072 B peak on a 393,216 B declaration leaves 66% when
-rounded down, so that policy must fail even though the journey passes.
-Do not merge the negative control. This pilot does not set required checks
-or modify branch protection.
+The 25% minimum memory margin, +10% FUEL delta and +one WASM page delta are
+pilot policy, not official network limits. The pinned reference describes
+SDK 0.6.8 and the 11-call, 26-input local replay, not Falcon or Mainnet.
+
+This does not make the check tamper-proof: before requiring it for merge,
+ensure the **workflow definition and changes to the pinned commit** are
+controlled by trusted reviewers or an externally required workflow. An
+editable workflow in a PR cannot itself be a security boundary. This PR
+changes no repository permissions, branch protection, upstream PR or
+deployment.
