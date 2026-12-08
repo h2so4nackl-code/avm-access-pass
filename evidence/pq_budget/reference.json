@@ -1,0 +1,21 @@
+{
+  "journey_calls": 11,
+  "profile_sha256": "624bf6badeb1559bebdc50b11cadac4c8aa7cc8636521ffa26276e0759bad4db",
+  "replay_inputs": 26,
+  "roles": {
+    "access_pass": {
+      "declared_max_bytes": 393216,
+      "guest_executions": 10,
+      "max_reported_fuel": 30297,
+      "peak_linear_bytes": 131072
+    },
+    "wallet": {
+      "declared_max_bytes": 393216,
+      "guest_executions": 14,
+      "max_reported_fuel": 38603,
+      "peak_linear_bytes": 131072
+    }
+  },
+  "schema": 1,
+  "stand_sha256": "6b834e46491d3b080d7411708c093ff2ef5e088d02a3a0a150ac2df4bca143c2"
+}
